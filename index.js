@@ -1,16 +1,8 @@
-
-const { Client, GatewayIntentBits, EmbedBuilder, Collection } = require("discord.js");
+    const { Client, GatewayIntentBits, EmbedBuilder } = require("discord.js");
 const sqlite3 = require("sqlite3").verbose();
-const express = require("express");
 require("dotenv").config();
 
 const TOKEN = process.env.DISCORD_TOKEN;
-const PORT = process.env.PORT || 10000;
-
-// --- Servidor web para Render ---
-const app = express();
-app.get("/", (req, res) => res.send("Bot activo"));
-app.listen(PORT, () => console.log(`Web server activo en puerto ${PORT}`));
 
 // --- Bot Discord ---
 const client = new Client({
@@ -64,26 +56,9 @@ client.on("ready", async () => {
     console.log(`Bot listo como ${client.user.tag}`);
 
     const data = [
-        {
-            name: "perfil",
-            description: "Ver tu perfil dev"
-        },
-        {
-            name: "addlenguaje",
-            description: "Añadir lenguaje a tu perfil",
-            options: [
-                {
-                    name: "lenguaje",
-                    type: 3, // STRING
-                    description: "Lenguaje a añadir",
-                    required: true
-                }
-            ]
-        },
-        {
-            name: "rankingdev",
-            description: "Ranking de devs"
-        }
+        { name: "perfil", description: "Ver tu perfil dev" },
+        { name: "addlenguaje", description: "Añadir lenguaje a tu perfil", options: [{ name: "lenguaje", type: 3, description: "Lenguaje a añadir", required: true }] },
+        { name: "rankingdev", description: "Ranking de devs" }
     ];
 
     const guilds = client.guilds.cache.map(g => g.id);
